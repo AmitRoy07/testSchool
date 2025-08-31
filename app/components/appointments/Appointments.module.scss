@@ -1,0 +1,101 @@
+@use "theme/sass" as *;
+
+.appointments_sec {
+    width: 100%;
+    background: #EAD7FF;
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    .inner_appointments {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        .appointments_content{
+            min-height: toRem(725px);
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            background:  #ead7ff;
+            @include displayFlex(column, flex-start, center);
+            &::after{
+                content: '';
+                position: absolute;
+                top: 0;
+                background: linear-gradient(90deg, #ead7ff 22%, rgba(234, 215, 255, 0) 100%);
+                width: 12.25rem;
+                height: 100%;
+                right: -10.25rem;
+                z-index: 1;
+                @include breakpoint(max, "md") {
+                    display: none;
+                }
+            }
+            &::before{
+                content: '';
+                position: absolute;
+                top: 0;
+                background:  #ead7ff;
+                width: 100%;
+                height: 100%;
+                left: -10.25rem;
+                z-index: -1;
+                @include breakpoint(max, "md") {
+                    display: none;
+                }
+            }
+            .title {
+                @include textGradient(linear-gradient(0deg, #000E38 0%, #3F186A 100%));
+                margin-block: toRem(10px);
+                @include breakpoint(max, "md") {
+                    font-size: toRem(30px);
+                }
+            }
+            .sub_title{
+                @include textGradient(linear-gradient(270deg, #755797 0%, #9B4DF0 100%));
+                @include breakpoint(max, "md") {
+                    @include textGradient(white);
+                    font-size: toRem(20px);
+                }
+            }
+            @include breakpoint(max, "md") {
+                padding: toRem(60px) toRem(30px);
+                min-height: toRem(480px);
+                border-radius: toRem(20px);
+                background: #dec1ff7c;
+                backdrop-filter: blur(10px);
+            }
+        }
+        .help_content_box{
+            width: max-content;
+            height: 100%;
+            @include displayFlex(column, flex-end, flex-end);
+            position: absolute;
+            right: toRem(-40px);
+            bottom: 0;
+            z-index: -1; // Changed from -1 to 0 to allow proper interaction
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+            &::after{
+                content: '';
+                position: absolute;
+                top: 0;
+                background: linear-gradient(90deg, #ead7ff 22%, rgba(234, 215, 255, 0) 100%);
+                width: 12.25rem;
+                height: 100%;
+                left: 0;
+                z-index: 1;
+                @include breakpoint(max, "md") {
+                    display: none;
+                }
+            }
+        }
+
+        @include breakpoint(max, "md") {
+            grid-template-columns: 1fr;
+            padding-block: toRem(40px);
+        }
+    }
+}

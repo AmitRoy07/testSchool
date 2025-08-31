@@ -1,0 +1,45 @@
+@use '../sass/index.scss' as *;
+
+.form_group {
+  position: relative;
+  width: 100%;
+  // padding-block-end: toRem(24px);
+
+  label {
+    color: hsl(var(--text_clr_secondary_light_02));
+    font-size: toRem(14px);
+    font-weight: var(--fw_medium);
+    margin-block-end: toRem(4px);
+  }
+
+  .error_text {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    display: block;
+    text-align: start;
+    color: hsl(var(--text_clr_danger));
+    font-weight: var(--fw_medium);
+    padding-inline: toRem(20px);
+  }
+  input {
+    &::placeholder {
+      color: hsl(var(--text_clr_secondary_light_02));
+    }
+  }
+}
+
+.float_input {
+  display: block;
+  border-radius: toRem(8px);
+  background: #f8f8f8;
+  border: 1px solid #cfcfcf;
+  width: 100%;
+  color: hsl(var(--text_clr_black));
+  height: toRem(52px);
+  font-size: toRem(16px);
+  font-family: var(--font_Manrope);
+  font-weight: 500;
+  padding-inline: toRem(20px);
+}

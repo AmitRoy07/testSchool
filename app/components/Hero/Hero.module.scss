@@ -1,0 +1,188 @@
+@use "theme/sass" as *;
+
+.hero_sec {
+  width: 100%;
+  background: linear-gradient(90deg, #000e38 0.22%, #3f186a 52.52%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  min-height: 702px;
+  @include breakpoint(max, "lg"){
+   padding-block: toRem(80px) toRem(60px);
+  }
+
+  .inner_hero {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: toRem(30px);
+    // Smooth animation for continuous sliding
+    :global(.swiper-wrapper) {
+      -webkit-transition-timing-function: linear !important;
+      -o-transition-timing-function: linear !important;
+      transition-timing-function: linear !important;
+    }
+    @include breakpoint(max, "lg"){
+        flex-direction: column;
+        gap: toRem(40px);
+    }
+  }
+}
+
+.hero_image_container{
+    @include max(1260px){
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: fit-content;
+        margin-inline: auto;
+    }
+    @include breakpoint(max, "lg"){
+        display: none;
+    }
+}
+
+.hero_content {
+  .title {
+    @include textGradient(linear-gradient(180deg, #ffcc81 0%, #e9c79f 100%));
+    margin-block-end: toRem(8px);
+  }
+  .subtitle {
+    @include textGradient(linear-gradient(180deg, #ffcc81 0%, #e9c79f 100%));
+    font-weight: 400;
+  }
+  @include max(1260px){
+    backdrop-filter: blur(10px);
+    background: linear-gradient(rgba(0, 0, 0, .2) 0%, rgba(6, 21, 50, .2) 100%);
+    padding: toRem(40px) toRem(30px);
+    border-radius: toRem(12px);
+  }
+  @include breakpoint(max, "lg"){
+    width: min(100%, toRem(720px));
+    text-align: center;
+    svg{
+        margin-inline: auto;
+        width: 100%;
+    }
+  }
+}
+
+.enquireForm {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(6, 21, 50, 0.2) 100%
+  );
+  backdrop-filter: blur(10px);
+  border-radius: toRem(12px);
+  padding: toRem(24px);
+  max-width: toRem(414px);
+  width: 100%;
+
+  .formTitle {
+    color: white;
+    font-size: toRem(32px);
+    margin-bottom: toRem(30px);
+    font-family: var(--font-open-sans);
+    letter-spacing: toRem(1px);
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: toRem(20px);
+
+    .inputGroup {
+      width: 100%;
+
+      .formInput {
+        width: 100%;
+        height: toRem(50px);
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        border-radius: toRem(8px);
+        color: white;
+        font-size: toRem(16px);
+        padding: toRem(15px) toRem(20px);
+        transition: all 0.3s ease;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+
+        &:focus {
+          outline: none;
+          border-color: rgba(255, 255, 255, 0.8);
+          background: rgba(255, 255, 255, 0.2);
+          box-shadow: 0 0 0 toRem(3px) rgba(255, 255, 255, 0.1);
+        }
+
+        &:hover {
+          border-color: rgba(255, 255, 255, 0.5);
+        }
+      }
+    }
+
+    .buttonGroup {
+      display: flex;
+      gap: toRem(15px);
+      margin-top: toRem(10px);
+    }
+  }
+  @include breakpoint(max, "lg"){
+    width: min(100%, toRem(720px));
+    max-width: 100%;
+    text-align: center;
+    .buttonGroup{
+        justify-content: center;
+    }
+  }
+}
+
+.chip {
+  width: 100%;
+  max-width: toRem(520px);
+  background: linear-gradient(180deg, #ffcc81 -43.71%, #e9c79f 118.98%);
+  padding: toRem(4px);
+  border-radius: toRem(200px);
+  margin-block-start: toRem(40px);
+  .chip_box {
+    border-radius: 213px;
+    border: 1px solid rgba(0, 0, 0, 0.13);
+    padding: toRem(24px) toRem(10px);
+    @include displayFlex(row, center, center);
+    text-align: center;
+    .chip_box_title {
+      font-size: toRem(26px);
+      font-family: var(--font-open-sans);
+      font-weight: 700;
+      @include textGradient(linear-gradient(0deg, #000e38 0%, #3f186a 100%));
+      white-space: nowrap;
+    }
+    .chip_box_subtitle {
+      font-size: toRem(18px);
+      font-family: var(--font-open-sans);
+      font-weight: 400;
+      @include textGradient(linear-gradient(0deg, #000e38 0%, #3f186a 100%));
+    }
+  }
+  @include breakpoint(max, "lg"){
+    width: min(100%, toRem(720px));
+    max-width: 100%;
+    text-align: center;
+  }
+  @include breakpoint(max, "md"){
+    border-radius: toRem(12px);
+    .chip_box{
+        flex-direction: column;
+        gap: toRem(20px);
+        border-radius: toRem(12px);
+        .chip_box_title{
+            white-space: normal;
+        }
+    }
+  }
+}

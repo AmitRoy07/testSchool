@@ -1,0 +1,40 @@
+@use '../sass/index.scss' as *;
+@forward './fonts';
+@forward './button';
+@forward './input';
+@forward './textarea';
+@forward './modal';
+
+.custom_container {
+  width: 100%;
+  max-width: min(100% - toRem(36px), toRem(1440px));
+  margin-inline: auto;
+}
+
+.container_big {
+  width: 100%;
+  max-width: min(100% - toRem(36px), toRem(1726px));
+  margin-inline: auto;
+}
+
+.full_container {
+  width: calc(100% - toRem(36px));
+  margin-inline: auto;
+}
+
+.padding_block {
+  padding-block: scaleValue(40px, 100px, rem);
+}
+.padding_block_02 {
+  padding-block: scaleValue(60px, 120px, rem);
+}
+.padding_block_min {
+  padding-block: scaleValue(40px, 80px, rem);
+}
+
+.padding_block_min_02 {
+  padding-block: scaleValue(40px, 60px, rem);
+}
+
+// Section head
+

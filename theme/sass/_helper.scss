@@ -1,0 +1,127 @@
+@use "sass:math";
+
+// Convert a value to rem
+@function toRem($value) {
+  // Convert pixel value to rem based on a 16px root font size
+  @if math.unit($value) == px {
+    @return calc(1rem / 16px * $value);
+  } @else {
+    // If value is already in rem or other units, return as-is
+    @return $value;
+  }
+}
+
+// Scale Size According to Width
+@function scaleValue($min, $max, $type: px, $maxViewport: 1440px) {
+  $minViewport: 320px;
+
+  // Calculate viewport range
+  $viewportRange: $maxViewport - $minViewport;
+
+  // Calculate content size range (difference between max and min)
+  $contentSizeRange: $max - $min;
+
+  // If the type is rem, convert min/max to rem and calculate accordingly
+  @if $type == rem {
+    $idealSize: calc(
+      toRem($min) + (100vw * $contentSizeRange / $viewportRange)
+    );
+    @return clamp(toRem($min), $idealSize, toRem($max));
+  } @else {
+    // If the type is px, calculate directly without rem conversion
+    $idealSize: calc($min + (100vw * $contentSizeRange / $viewportRange));
+    @return clamp($min, $idealSize, $max);
+  }
+}
+
+// Flexbox
+@mixin displayFlex($dir, $align, $justify) {
+  display: flex;
+  flex-direction: $dir;
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin textGradient($clr) {
+  background: $clr;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin textBorderGradient($clr, $stroke: toRem(8px)) {
+  background: $clr;
+  // background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-stroke: toRem($stroke) transparent;
+}
+
+
+// Width & Height
+@mixin widthHeight($width, $height: $width, $type: px) {
+  @if $height == rem {
+      width: toRem($width);
+      height: toRem($width);
+  } @else if $height == px {
+      width: $width;
+      height: $width;
+  } @else {
+      @if $type == rem {
+          width: toRem($width);
+          height: toRem($height);
+      } @else {
+          width: $width;
+          height: $height;
+      }
+  }
+}
+
+// Padding
+@mixin padding($block, $inline: $block, $type: px) {
+  @if $inline == rem {
+      padding-block: toRem($block);
+      padding-inline: toRem($block);
+  } @else if $inline == px {
+      padding-block: $block;
+      padding-inline: $block;
+  } @else {
+      @if $type == rem {
+          padding-block: toRem($block);
+          padding-inline: toRem($inline);
+      } @else {
+          padding-block: $block;
+          padding-inline: $inline;
+      }
+  }
+}
+
+// Margin
+@mixin margin($block, $inline: $block, $type: px) {
+  @if $inline == rem {
+      margin-block: toRem($block);
+      margin-inline: toRem($block);
+  } @else if $inline == px {
+      margin-block: $block;
+      margin-inline: $block;
+  } @else {
+      @if $type == rem {
+          margin-block: toRem($block);
+          margin-inline: toRem($inline);
+      } @else {
+          margin-block: $block;
+          margin-inline: $inline;
+      }
+  }
+}
+
+
+@mixin min($minWidth) {
+  @media (min-width: $minWidth) {
+    @content;
+  }
+}
+
+@mixin max($maxWidth) {
+  @media (max-width: $maxWidth) {
+    @content;
+  }
+}

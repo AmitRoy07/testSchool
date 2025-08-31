@@ -1,0 +1,122 @@
+@use "theme/sass" as *;
+
+.exhibition_sec {
+  width: 100%;
+  background: linear-gradient(0deg, #000E38 20%, #3f186a 100%);
+  padding-block-end: toRem(300px);
+  @include breakpoint(max, "2xl") {
+    padding-block-end: toRem(200px);
+  }
+   @include breakpoint(max, "md") {
+    padding-block-end: toRem(150px);
+  }
+  .inner_exhibition {
+    width: 100%;
+    .title {
+      text-align: center;
+    }
+  }
+  .exhibition_box_swiper {
+    width: 100%;
+    margin-top: toRem(40px);
+    .exhibition_box {
+      width: toRem(100%);
+      min-height: toRem(280px);
+      padding: toRem(30px);
+      border-radius: toRem(20px);
+      border: 2px solid hsl(var(--clr_border_purple));
+      display: flex;
+      flex-direction: column;
+      .exhibition_box_icon {
+        width: toRem(80px);
+        height: toRem(80px);
+        flex-shrink: 0;
+      }
+      .exhibition_box_content{
+        width: 100%;
+        margin-block-start: toRem(30px);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        .exhibition_box_title{
+            @include textGradient(linear-gradient(0deg, #000E38 0%, #3F186A 100%));
+            flex-shrink: 0;
+        }
+        .exhibition_box_description{
+            @include textGradient(linear-gradient(0deg, #000E38 0%, #3F186A 100%));
+            flex: 1;
+        }
+      }
+    }
+  }
+  :global(.swiper){
+    height: 100%;
+    position: relative;
+    padding-inline-start: toRem(40px);
+    :global(.swiper-wrapper){
+      height: 100%;
+      align-items: stretch;
+      :global(.swiper-slide){
+        width: toRem(416px);
+        // height: 100%;
+        @include breakpoint(max, "md") {
+          width: toRem(300px);
+        }
+        @include breakpoint(max, "sm") {
+          width: toRem(280px);
+        }
+      }
+    }
+    
+    // Custom Navigation Arrows
+    :global(.swiper-button-next),
+    :global(.swiper-button-prev) {
+      width: toRem(50px);
+      height: toRem(50px);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+      border: 2px solid hsl(var(--clr_border_purple));
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 1);
+        transform: scale(1.1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      &::after {
+        font-size: toRem(18px);
+        font-weight: bold;
+        color: #3F186A;
+      }
+    }
+    
+    :global(.swiper-button-next) {
+      right: toRem(-25px);
+      @include breakpoint(max, "md") {
+        right: toRem(-20px);
+      }
+    }
+    
+    :global(.swiper-button-prev) {
+      left: toRem(-25px);
+      @include breakpoint(max, "md") {
+        left: toRem(-20px);
+      }
+    }
+  }
+  
+}
+// Loading state styles
+.swiper-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: toRem(200px);
+  color: white;
+  font-size: toRem(16px);
+  font-weight: 500;
+}
+
+

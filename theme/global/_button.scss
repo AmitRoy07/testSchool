@@ -1,0 +1,170 @@
+@use '../sass/index.scss' as *;
+
+.registerBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap:  toRem(10px);
+  font-weight: 600;
+  font-size: toRem(14px);
+  letter-spacing: toRem(1px);
+  color: #0a0a23;
+  border: 2px solid #0a0a23;
+  border-radius: 6px;
+  min-height: 60px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  isolation: isolate;
+
+  &:after{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: toRem(60px);
+    height: 100%;
+    background: linear-gradient(270deg, #000E38 0%, #3F186A 100%);
+    transition: all 0.3s ease;
+    z-index: -1;
+  }
+
+  &:hover {
+    &:after{
+      width: 100%;
+    }
+    .label{
+      color: white;
+    }
+  }
+  
+  .icon {
+    width: toRem(60px);
+    color: white;
+    height: toRem(60px);
+    @include displayFlex(row, center, center);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .icon {
+    transform: translate(4px, -4px);
+  }
+
+  .label {
+    z-index: 2;
+    padding-inline: toRem(10px) toRem(20px);
+    font-size: toRem(14px);
+    letter-spacing: toRem(1px);
+    color: hsl(var(--clr_text_primary));
+    font-weight: 700;
+    font-family: var(--font-open-sans);
+
+  }
+
+  .shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    z-index: 1;
+  }
+
+  &:hover .shine {
+    left: 150%;
+  }
+}
+
+
+.whiteBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap:  toRem(10px);
+  font-weight: 600;
+  font-size: toRem(14px);
+  letter-spacing: toRem(1px);
+  color: white;
+  border: 2px solid white;
+  border-radius: 6px;
+  min-height: 60px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  isolation: isolate;
+  min-width: toRem(180px);
+
+  &:after{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: toRem(60px);
+    height: 100%;
+    background: white;
+    transition: all 0.3s ease;
+    z-index: -1;
+  }
+
+  &:hover {
+    &:after{
+      width: 100%;
+    }
+    .label{
+      color: #2A1459;
+    }
+  }
+  
+  .icon {
+    width: toRem(60px);
+    color: #2A1459;
+    height: toRem(60px);
+    @include displayFlex(row, center, center);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover .icon {
+    transform: translate(4px, -4px);
+  }
+
+  .label {
+    z-index: 2;
+    flex: 1;
+    padding-inline: toRem(10px) toRem(20px);
+    font-size: toRem(14px);
+    letter-spacing: toRem(1px);
+    color: white;
+    font-weight: 700;
+    font-family: var(--font-open-sans);
+
+  }
+
+  .shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    z-index: 1;
+  }
+
+  &:hover .shine {
+    left: 150%;
+  }
+}

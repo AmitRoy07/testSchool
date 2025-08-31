@@ -1,0 +1,129 @@
+@use "theme/sass" as *;
+.footer_sec {
+  width: 100%;
+  background: linear-gradient(360deg, #000e38 0%, #3f186a 100%);
+  padding-block-end: scaleValue(40px, 90px, rem);
+
+  .custom_container {
+    .inner_footer {
+      width: 100%;
+      .social_icon {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 14% calc(25% - 40px) calc(25% - 40px) calc(
+            18% - 40px
+          ) calc(18% - 40px);
+        gap: toRem(40px);
+        .title {
+          color: white;
+          @include breakpoint(max, "sm") {
+            text-align: center;
+          }
+        }
+        .icon_list {
+          @include displayFlex(rox, center, flex-start);
+          gap: toRem(16px);
+          flex-wrap: wrap;
+          .icon {
+            width: toRem(52px);
+            height: toRem(52px);
+            background: linear-gradient(
+              315.27deg,
+              #755797 2.63%,
+              #070f3d 93.79%
+            );
+            border-radius: toRem(10px);
+            padding: toRem(2px);
+            @include displayFlex(row, center, center);
+            flex-shrink: 0;
+            transition: all 0.3s ease-in-out;
+            span {
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(
+                59.05deg,
+                #ddbfff 0.39%,
+                #edddff 93.5%
+              );
+              border-radius: toRem(10px);
+              @include displayFlex(row, center, center);
+            }
+            &:hover {
+              color: white;
+              scale: 1.2;
+            }
+          }
+          @include breakpoint(max, md) {
+            min-width: 100%;
+          }
+          @include breakpoint(max, "sm") {
+            align-items: center;
+            justify-content: center;
+            gap: toRem(10px);
+            text-align: center;
+          }
+        }
+
+        @include breakpoint(max, "2xl") {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        @include breakpoint(max, "md") {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        @include breakpoint(max, "sm") {
+          grid-template-columns: repeat(1, 1fr);
+          text-align: center;
+        }
+      }
+
+      .foot_info {
+        @include displayFlex(row, flex-start, flex-start);
+        gap: toRem(14px);
+        width: 100%;
+        .icon_box {
+          width: toRem(52px);
+          height: toRem(52px);
+          background: linear-gradient(315.27deg, #755797 2.63%, #070f3d 93.79%);
+          border-radius: toRem(10px);
+          padding: toRem(2px);
+          @include displayFlex(row, center, center);
+          flex-shrink: 0;
+          .icon_box_inner {
+            background: linear-gradient(59.05deg, #ddbfff 0.39%, #edddff 93.5%);
+            border-radius: toRem(10px);
+            @include displayFlex(row, center, center);
+          }
+        }
+        .info_text {
+          max-width: toRem(230px);
+          a {
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+          }
+        }
+        @include breakpoint(max, "sm") {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: toRem(10px);
+            text-align: center;
+          }
+      }
+
+      .fot {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.footer_text {
+  @include textGradient(linear-gradient(360deg, #000e38 0%, #3f186a 100%));
+}
+
+.logo{
+    @include breakpoint(max, "sm") {
+        margin-inline: auto;
+    }
+}

@@ -1,0 +1,19 @@
+@use '../sass/index.scss' as *;
+
+.outline_textarea {
+  border-width: 0;
+  border-bottom-width: toRem(1px);
+  border-radius: 0;
+  border-color: hsl(var(--border_02));
+  color: hsl(var(--text_clr_secondary_light_02));
+  min-height: toRem(116px);
+  font-size: toRem(16px);
+  font-family: var(--font_Manrope);
+  font-weight: 500;
+  &::placeholder {
+    color: hsl(var(--text_clr_secondary_light_02));
+  }
+  &:global(.focus-visible\:ring-1:focus-visible) {
+    box-shadow: none !important;
+  }
+}
