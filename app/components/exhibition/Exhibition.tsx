@@ -6,9 +6,8 @@ import styles from "./Exhibition.module.scss";
 import { cn } from "@/lib/utils";
 import { UTILITY_CONSTANT } from "@/utilities/utilityConstant";
 import Image from "next/image";
-import { FreeMode, Pagination, Navigation } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { FreeMode, Navigation } from "swiper/modules";
+import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
 import "swiper/css/free-mode";
@@ -50,7 +49,7 @@ const exhibitionData = [
 ];
 
 const Exhibition = () => {
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<SwiperRef>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Function to adjust card heights

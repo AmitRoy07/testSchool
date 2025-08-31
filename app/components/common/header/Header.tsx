@@ -30,11 +30,6 @@ export default function Header() {
   const itemBase =
     "transform transition duration-500 ease-out will-change-transform";
 
-  const ctaButtonClasses = cn(
-    "btn btn-2 hover-slide-left min-h-12",
-    isHydrated ? "min-w-[120px] md:min-w-[170px]" : "min-w-[170px]"
-  );
-
   const menuContentClasses = cn(
     "mx-auto max-w-6xl px-6",
     isHydrated
