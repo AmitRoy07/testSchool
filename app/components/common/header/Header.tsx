@@ -44,7 +44,7 @@ export default function Header() {
 
   return (
     <header className="w-full sticky top-0 left-0 z-[99] bg-white ">
-      <div className={cn(global.container_big)}>
+      <div className={cn(global.container_big, styles.custom_container)}>
         <div className="flex items-center justify-between w-full gap-4 h-[100px]">
           {/* Logo */}
           <Link
@@ -66,13 +66,12 @@ export default function Header() {
 
           <button 
             className={cn(global.registerBtn, "!hidden md:!flex")}
-            aria-label="Register for the exhibition"
           >
-            <span className={global.icon} aria-hidden="true">
+            <span className={global.icon}>
               <BsArrowUpRight className="w-6 h-6" />
             </span>
             <span className={global.label}>REGISTER NOW</span>
-            <span className={global.shine} aria-hidden="true"></span>
+            <span className={global.shine}></span>
           </button>
 
           {/* Hamburger (ONLY control) */}
@@ -82,7 +81,7 @@ export default function Header() {
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls="site-menu"
-            className="group relative z-[100] inline-flex items-center justify-center h-12 w-12 rounded-full border border-white/30 bg-white/70 backdrop-blur hover:bg-white transition cursor-pointer text-clr_text_primary hover:text-clr_text_primary_yellow dark:text-white md:hidden"
+            className={cn(styles.hum_btn, 'group relative z-[100] inline-flex items-center justify-center h-12 w-12 rounded-full border border-white/30 bg-white/70 backdrop-blur hover:bg-white transition cursor-pointer text-clr_text_primary hover:text-clr_text_primary_yellow dark:text-white md:hidden')}
           >
             {/* 3 bars (Tailwind-only) */}
             <span aria-hidden className="relative block h-5 w-6">
